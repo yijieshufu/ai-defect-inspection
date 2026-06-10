@@ -1,0 +1,38 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "auth": {
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "dashscope": {
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "${DASHSCOPE_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          { "id": "qwen-turbo", "name": "Qwen Turbo" },
+          { "id": "qwen-turbo-latest", "name": "Qwen Turbo Latest" },
+          { "id": "qwen-max-latest", "name": "Qwen Max Latest" }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": { "primary": "dashscope/qwen-max-latest" },
+      "workspace": "~/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "ai-inspector",
+        "model": "dashscope/qwen-max-latest",
+        "workspace": "~/.openclaw/workspace",
+        "skills": ["yolo-detect", "vlm-detect"]
+      }
+    ]
+  }
+}
