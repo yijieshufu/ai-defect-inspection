@@ -36,6 +36,12 @@ runs/
 # ===== 大文件 =====
 *.pdf
 
+# ===== 笔记文档 (仅保留实验记录) =====
+AI质检.md
+OpenClaw.md
+Gradio工作台搭建.md
+笔记20260315.txt
+
 # ===== 自动生成文件 =====
 **/dataset_local.yaml
 **/dataset_inclusion_aug.yaml
